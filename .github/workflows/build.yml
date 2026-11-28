@@ -28,6 +28,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+      - name: Cache CMake build
+        uses: actions/cache@v4
+        with:
+          path: |
+            build_v5
+            build_v5U
+          key: windows-cmake-x86-${{ hashFiles('CMakeLists.txt') }}
       - name: Build Mania
         run: |
           cmake -B build_v5 ${{env.GENERAL_FLAGS}} ${{env.GENERAL_WIN_FLAGS}} ${{env.WIN32_FLAGS}} ${{env.V5_FLAGS}}
@@ -53,6 +60,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+      - name: Cache CMake build
+        uses: actions/cache@v4
+        with:
+          path: |
+            build_v5
+            build_v5U
+          key: windows-cmake-x64-${{ hashFiles('CMakeLists.txt') }}
       - name: Build Mania
         run: |
           cmake -B build_v5 ${{env.GENERAL_FLAGS}} ${{env.GENERAL_WIN_FLAGS}} ${{env.WIN64_FLAGS}} ${{env.V5_FLAGS}}
@@ -78,6 +92,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+      - name: Cache CMake build
+        uses: actions/cache@v4
+        with:
+          path: |
+            build_v5
+            build_v5U
+          key: linux-cmake-${{ hashFiles('CMakeLists.txt') }}
       - name: Build Mania
         run: |
           cmake -B build_v5 ${{env.GENERAL_FLAGS}} ${{env.V5_FLAGS}}
